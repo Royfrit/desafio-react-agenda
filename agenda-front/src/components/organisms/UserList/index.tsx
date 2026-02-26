@@ -1,7 +1,8 @@
 import React from 'react';
 import { Table, Empty, Avatar, Popconfirm } from 'antd';
 import { DeleteOutlined, UserOutlined } from '@ant-design/icons';
-import { User, UserListProps } from '../../../Interface/UserList.interface';
+import { UserListProps } from '../../../Interface/UserList.interface';
+import { UserServices } from '../../../Interface/Services.interface';
 import {
   COLUMN_NAME,
   COLUMN_DESCRIPTION,
@@ -28,7 +29,7 @@ const UserList: React.FC<UserListProps> = ({
       title: COLUMN_NAME,
       dataIndex: 'name',
       key: 'name',
-      render: (text: string, record: User) => (
+      render: (text: string, record: UserServices) => (
         <div className="user-cell">
           <Avatar src={record.photo} icon={<UserOutlined />} size={40} />
           <strong>{text}</strong>
@@ -46,7 +47,7 @@ const UserList: React.FC<UserListProps> = ({
       key: 'actions',
       width: 100,
       align: 'center' as const,
-      render: (_: unknown, record: User) => (
+      render: (_: unknown, record: UserServices) => (
         <Popconfirm
           title={DELETE_CONFIRM_TITLE}
           onConfirm={() => onDelete && onDelete(record.id)}

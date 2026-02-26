@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Drawer, Form, Input, Button, message } from 'antd';
 import { createUser } from '../../../services/users';
+import { NewContactDrawerProps, ContactFormValues } from '../../../Interface/NewContactDrawer.interface';
 import {
   DRAWER_TITLE,
   DRAWER_CANCEL_BUTTON,
@@ -18,18 +19,6 @@ import {
   DESCRIPTION_REQUIRED_MESSAGE,
 } from '../../../constants/texts';
 import './NewContactDrawer.css';
-
-interface NewContactDrawerProps {
-  open: boolean;
-  onClose: () => void;
-  onSuccess: () => void;
-}
-
-interface ContactFormValues {
-  name: string;
-  description: string;
-  photo: string;
-}
 
 const NewContactDrawer: React.FC<NewContactDrawerProps> = ({ open, onClose, onSuccess }) => {
   const [form] = Form.useForm<ContactFormValues>();

@@ -1,31 +1,24 @@
 .app-btn {
   font-weight: 600;
   border-radius: 6px;
-  padding: 0.75rem 2rem;
   font-size: 1rem;
   border: none;
 }
 
 /* Color variant: Gray (default) */
 .app-btn.btn-gray {
-  background-color: #d9d9d9;
-  color: #333;
+  background-color: var(--color-gray);
+  color: var(--color-gray-light);
 }
 
 /* Color variant: Blue */
 .app-btn.btn-blue {
-  background-color: #1677ff;
-  color: white;
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 /* Color variant: Red */
 .app-btn.btn-red {
-  background-color: #ff4d4f;
-  color: white;
-}
-
-/* Color variant: Green */
-.app-btn.btn-green {
-  background-color: #52c41a;
-  color: white;
+  background-color: var(--color-danger);
+  color: var(--color-white);
 }

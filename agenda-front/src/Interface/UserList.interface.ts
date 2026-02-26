@@ -1,12 +1,7 @@
-export interface User {
-  id: number;
-  name: string;
-  description?: string;
-  photo?: string;
-}
+import { UserServices } from './Services.interface';
 
 export interface UserListProps {
-  users: User[];
+  users: UserServices[];
   onPageChange: (page: number) => void;
   currentPage: number;
   pageSize: number;

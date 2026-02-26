@@ -12,6 +12,7 @@ export const DELETE_CONFIRM_TITLE = '¿Eliminar este contacto?';
 export const DELETE_CONFIRM_OK = 'Sí';
 export const DELETE_CONFIRM_CANCEL = 'No';
 export const DELETE_ERROR_MESSAGE = 'Error al eliminar el contacto. Intente nuevamente.';
+export const USER_ERROR_MESSAGE = 'Error fetching users:';
 
 export const DRAWER_TITLE = 'Agregar nuevo Contacto';
 export const DRAWER_CANCEL_BUTTON = 'Cancelar';
