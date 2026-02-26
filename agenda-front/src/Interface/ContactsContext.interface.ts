@@ -11,5 +11,4 @@ export interface ContactsContextValue {
   handleAddSuccess: () => void;
   openDrawer: () => void;
   closeDrawer: () => void;
-  handleSearch: (value: string) => void;
 }

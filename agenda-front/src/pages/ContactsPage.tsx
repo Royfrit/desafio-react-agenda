@@ -25,7 +25,6 @@ const ContactsPage: FC = () => {
     handleAddSuccess,
     openDrawer,
     closeDrawer,
-    handleSearch,
   } = useContactsContext();
 
   return (
@@ -39,7 +38,7 @@ const ContactsPage: FC = () => {
         {ADD_CONTACT_BUTTON}
       </Button>
       <div className="app-controls">
-        <Input className="search-input" placeholder={SEARCH_PLACEHOLDER} suffix={<SearchOutlined />} onChange={(e) => handleSearch(e.target.value)} />
+        <Input className="search-input" placeholder={SEARCH_PLACEHOLDER} suffix={<SearchOutlined />} />
       </div>
 
       <UserList
