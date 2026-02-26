@@ -1,7 +1,17 @@
 import React from 'react';
-import { Table, Empty } from 'antd';
-import { DeleteOutlined } from '@ant-design/icons';
+import { Table, Empty, Avatar, Popconfirm } from 'antd';
+import { DeleteOutlined, UserOutlined } from '@ant-design/icons';
 import { User, UserListProps } from '../../../Interface/UserList.interface';
+import {
+  COLUMN_NAME,
+  COLUMN_DESCRIPTION,
+  COLUMN_ACTIONS,
+  EMPTY_LIST_TEXT,
+  DELETE_CONFIRM_TITLE,
+  DELETE_CONFIRM_OK,
+  DELETE_CONFIRM_CANCEL,
+} from '../../../constants/texts';
+import './UserList.css';
 
 const UserList: React.FC<UserListProps> = ({
   users,
@@ -11,46 +21,52 @@ const UserList: React.FC<UserListProps> = ({
   total,
   onDelete,
 }) => {
-  const paginatedUsers = users.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-  const dataSource = paginatedUsers.map((u) => ({ ...u, key: u.id }));
+  const dataSource = users.map((u) => ({ ...u, key: u.id }));
 
   const columns = [
     {
-      title: 'Nombre',
+      title: COLUMN_NAME,
       dataIndex: 'name',
       key: 'name',
-      render: (text: string) => <strong>{text}</strong>,
+      render: (text: string, record: User) => (
+        <div className="user-cell">
+          <Avatar src={record.photo} icon={<UserOutlined />} size={40} />
+          <strong>{text}</strong>
+        </div>
+      ),
     },
     {
-      title: 'Descripción',
+      title: COLUMN_DESCRIPTION,
       dataIndex: 'description',
       key: 'description',
       ellipsis: true,
     },
     {
-      title: 'Acciones',
+      title: COLUMN_ACTIONS,
       key: 'actions',
       width: 100,
       align: 'center' as const,
-      render: (_: any, record: User) => (
-        <DeleteOutlined
-          onClick={() => onDelete && onDelete(record.id)}
-          style={{ color: 'red', cursor: 'pointer' }}
-        />
+      render: (_: unknown, record: User) => (
+        <Popconfirm
+          title={DELETE_CONFIRM_TITLE}
+          onConfirm={() => onDelete && onDelete(record.id)}
+          okText={DELETE_CONFIRM_OK}
+          cancelText={DELETE_CONFIRM_CANCEL}
+        >
+          <DeleteOutlined className="delete-icon" />
+        </Popconfirm>
       ),
     },
   ];
 
   return (
-    <div>
-      <Table
-        columns={columns}
-        dataSource={dataSource}
-        pagination={{ current: currentPage, pageSize, total, onChange: onPageChange }}
-        locale={{ emptyText: <Empty description="No hay contactos" /> }}
-        size="middle"
-      />
-    </div>
+    <Table
+      columns={columns}
+      dataSource={dataSource}
+      pagination={{ current: currentPage, pageSize, total, onChange: onPageChange }}
+      locale={{ emptyText: <Empty description={EMPTY_LIST_TEXT} /> }}
+      size="middle"
+    />
   );
 };
 

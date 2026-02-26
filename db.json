@@ -1,12 +1,6 @@
 {
   "users": [
     {
-      "id": 1,
-      "name": "Francisco",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "photo": "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?h=350&auto=compress&cs=tinysrgb"
-    },
-    {
       "id": 2,
       "name": "Pedro",
       "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
@@ -97,10 +91,16 @@
       "photo": "https://images.pexels.com/photos/418870/pexels-photo-418870.jpeg?h=350&auto=compress&cs=tinysrgb"
     },
     {
-      "id": 18,
-      "name": "Felipe",
-      "description": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.",
-      "photo": "https://images.pexels.com/photos/325682/pexels-photo-325682.jpeg?h=350&auto=compress&cs=tinysrgb"
+      "name": "Joseph Blanco",
+      "description": "dsssdfsdf",
+      "photo": "sddsf",
+      "id": 19
+    },
+    {
+      "photo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmIs_1S7BmzRHLXnm7-LhnhiXN1sjNKPIeRw&s",
+      "name": "Dohko",
+      "description": "el mejor perro del mundo",
+      "id": 20
     }
   ]
 }
