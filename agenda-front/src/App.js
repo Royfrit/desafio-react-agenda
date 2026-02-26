@@ -1,23 +1,66 @@
-import logo from './logo.svg';
+import { useEffect, useState } from 'react';
+import Button from './components/atoms/Button';
+import Input from './components/atoms/Input';
+import UserList from './components/organisms/UserList';
+import { getUsers, deleteUser } from './services/users';
+import {
+  APP_TITLE,
+  APP_DESCRIPTION,
+  ADD_CONTACT_BUTTON,
+  SEARCH_PLACEHOLDER,
+} from './constants/texts';
 import './App.css';
-
 function App() {
+  const [users, setUsers] = useState([]); 
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 10;
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const data = await getUsers(currentPage, pageSize);
+        setUsers(data);
+      } catch (err) {
+        console.error('Error fetching users:', err);
+      }
+    };
+
+    load();
+  }, [currentPage]);
+
+  const handleDelete = async (id) => {
+    try {
+      await deleteUser(id);
+      setUsers((prev) => prev.filter((u) => u.id !== id));
+    } catch (err) {
+      console.error('Error deleting user:', err);
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <div className="app-header">
+        <h1 className="app-title">{APP_TITLE}</h1>
+      </div>
+      
+      <div className="app-description">
+        {APP_DESCRIPTION}
+      </div>
+      <Button color="blue">{ADD_CONTACT_BUTTON}</Button>
+      <div className="app-controls">
+        <Input className="search-input" placeholder={SEARCH_PLACEHOLDER} />
+      </div>
+
+
+        <UserList 
+          users={users} 
+          currentPage={currentPage} 
+          pageSize={pageSize} 
+          total={users.length} 
+          onPageChange={setCurrentPage}
+          onDelete={handleDelete}
+        />
+
     </div>
   );
 }

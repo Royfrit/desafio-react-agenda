@@ -9,5 +9,8 @@
   "author": "dev@previred.com",
   "devDependencies": {
     "json-server": "^0.17.4"
+  },
+  "dependencies": {
+    "antd": "^6.3.1"
   }
 }
