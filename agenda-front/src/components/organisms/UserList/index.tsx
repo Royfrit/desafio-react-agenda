@@ -1,18 +1,17 @@
+import React from 'react';
 import { Table, Empty } from 'antd';
 import { DeleteOutlined } from '@ant-design/icons';
+import { User, UserListProps } from '../../../Interface/UserList.interface';
 
-/**
- * Table-based UserList
- * @param users        array of { id, name, description }
- * @param onPageChange callback(page)
- * @param currentPage  number
- * @param pageSize     number
- * @param total        number
- * @param onDelete     optional callback(id) when delete icon clicked
- */
-const UserList = ({ users, onPageChange, currentPage, pageSize, total, onDelete }) => {
+const UserList: React.FC<UserListProps> = ({
+  users,
+  onPageChange,
+  currentPage,
+  pageSize,
+  total,
+  onDelete,
+}) => {
   const paginatedUsers = users.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-
   const dataSource = paginatedUsers.map((u) => ({ ...u, key: u.id }));
 
   const columns = [
@@ -20,7 +19,7 @@ const UserList = ({ users, onPageChange, currentPage, pageSize, total, onDelete 
       title: 'Nombre',
       dataIndex: 'name',
       key: 'name',
-      render: (text) => <strong>{text}</strong>,
+      render: (text: string) => <strong>{text}</strong>,
     },
     {
       title: 'Descripción',
@@ -32,8 +31,8 @@ const UserList = ({ users, onPageChange, currentPage, pageSize, total, onDelete 
       title: 'Acciones',
       key: 'actions',
       width: 100,
-      align: 'center',
-      render: (_, record) => (
+      align: 'center' as const,
+      render: (_: any, record: User) => (
         <DeleteOutlined
           onClick={() => onDelete && onDelete(record.id)}
           style={{ color: 'red', cursor: 'pointer' }}
